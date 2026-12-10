@@ -120,10 +120,13 @@ test('.post aborts the request when http.timeout elapses', async (t) => {
 
   const c = new Client({baseUrl, http: {timeout: 1}})
 
-  await t.throwsAsync(
+  // AbortSignal.timeout() rejects with a DOMException, not a native Error,
+  // so {any: true} is required for ava to accept it before we check `.name`.
+  const err = await t.throwsAsync(
     () => c.post<{}, unknown>('/test1', {}),
-    {name: 'TimeoutError'}
-  )
+    {any: true}
+  ) as DOMException
+  t.is(err.name, 'TimeoutError')
 })
 
 test('client instance has deep merged config', async (t) => {
