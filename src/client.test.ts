@@ -112,6 +112,20 @@ test('.post uses preprocessor to prevent from breaking 3ds2 redirect url', async
   })
 })
 
+test('.post aborts the request when http.timeout elapses', async (t) => {
+  nock(baseUrl)
+    .post(/.*/)
+    .delay(50)
+    .reply(200, 'AccessID=accessid&AccessPass=accesspass')
+
+  const c = new Client({baseUrl, http: {timeout: 1}})
+
+  await t.throwsAsync(
+    () => c.post<{}, unknown>('/test1', {}),
+    {name: 'TimeoutError'}
+  )
+})
+
 test('client instance has deep merged config', async (t) => {
   const c = new Client({
     baseUrl: 'http://localhost',
