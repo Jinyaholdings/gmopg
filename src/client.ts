@@ -1,5 +1,4 @@
 import * as qs from 'qs'
-import fetch, {Response} from 'node-fetch';
 import {BadRequest} from './errors'
 import {Config} from './config.type'
 import {buildByEnv, defaults} from './config'
@@ -26,10 +25,12 @@ export default class Client {
     data: T,
     preprocessor?: (data: string) => string
   ): Promise<U> {
+    const {timeout, ...httpRest} = this.config.http ?? {}
     const res: Response = await fetch(this.config.baseUrl + pathname, {
       method: 'POST',
       body: qs.stringify(data, {encode: false}),
-      ...this.config.http,
+      ...httpRest,
+      signal: httpRest.signal ?? (timeout !== undefined ? AbortSignal.timeout(timeout) : undefined),
     })
 
     const parsed: any = await res.text()

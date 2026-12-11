@@ -1,8 +1,8 @@
-import {RequestInit} from 'node-fetch'
+export type HttpConfig = RequestInit & { timeout?: number }
 
 export type Config = {
   baseUrl?: string
-  http?: RequestInit
+  http?: HttpConfig
   SiteID?: string
   SitePass?: string
   ShopID?: string
