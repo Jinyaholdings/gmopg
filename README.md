@@ -10,6 +10,11 @@ Simple Nodejs wrapper for [GMO Payment Gateway][gmopg] API.
 
 [gmopg]: https://www.gmo-pg.com/
 
+Requirements
+------------
+
+- Node.js >= 20 (uses the built-in `fetch`)
+
 Installation
 ------------
 
